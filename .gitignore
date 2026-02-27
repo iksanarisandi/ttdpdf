@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+.venv
+venv/
+
+# Output PDF (jangan commit file _signed)
+*_signed*.pdf
+*_signed_*.pdf
+_DEBUG_*.pdf
+_TEST_*.pdf
+_PREVIEW_*.png
+_DEBUG_*.png
+
+# File kantor (data pribadi, jangan di-commit)
+*.xlsx
+*.docx
+*.zip
+database_*.xlsx
+databaselengkap.xlsx
+SPPN*.xlsx
+ISPN*.docx
+LPP*.docx
+REG*.docx
+Ket.*.docx
+FORMAT*.docx
+FORMAT*.xlsx
+
+# Gambar TTD (data sensitif)
+ttd stempel karutan.png
+test_*.png
+test_*.pdf
+
+# Folder data
+FILE PP BA DAN SPHAN/
+daftar perubahan/
+H. JATI*/
+HARIANTO*/
+HUSAIN*/
+INDRA*/
+MUH*/
+PUTRA*/
+SAENAL*/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini

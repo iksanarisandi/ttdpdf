@@ -1,4 +1,4 @@
-# TTD PDF — Aplikasi Tambah TTD/Stempel ke PDF
+# ttdpdf — Aplikasi Tambah TTD/Stempel ke PDF
 
 Aplikasi desktop Python (PyQt6) untuk menambahkan tanda tangan (TTD) dan stempel ke file PDF secara batch. Mendukung semua orientasi halaman PDF termasuk **landscape dengan rotasi tersimpan** (`page.rotation=90`).
 
@@ -6,117 +6,70 @@ Aplikasi desktop Python (PyQt6) untuk menambahkan tanda tangan (TTD) dan stempel
 
 ## ✨ Fitur
 
-- 📂 **Pilih multiple PDF** sekaligus (batch processing)
+- 📂 **Multi-file** — pilih beberapa PDF sekaligus (batch processing)
 - 🖼️ **Preview real-time** — menggunakan PyMuPDF langsung, preview **identik 100%** dengan hasil export
 - 🎯 **Auto-posisi aman** — otomatis hitung posisi TTD di pojok kanan bawah sesuai ukuran halaman
 - 📐 **Slider + SpinBox sinkron** — geser slider atau ketik angka langsung
-- 🔄 **Rotasi 0°/90°/180°/270°** 
-- ⚡ **Background processing** — PDF diproses di thread terpisah, UI tidak freeze
-- 📊 **Progress dialog** saat proses banyak file
-- 🌙 **Dark theme** modern (Catppuccin Mocha)
-
----
-
-## 🖥️ Screenshot
-
-> Preview akan muncul otomatis setelah PDF dipilih, identik dengan hasil export.
+- 🔄 **Rotasi** 0° / 90° / 180° / 270°
+- ⚡ **Background processing** — proses berjalan di thread terpisah, UI tidak freeze
+- 📊 **Progress dialog** saat memproses banyak file
+- 🌙 **Dark theme** modern
 
 ---
 
 ## 📋 Persyaratan
 
 - Python 3.10+
-- Windows (diuji di Windows 10/11)
-
-### Dependencies
-
-```
-PyMuPDF >= 1.24.0
-Pillow  >= 10.0.0
-PyQt6   >= 6.6.0
-```
+- Windows 10 / 11
 
 ---
 
 ## 🚀 Instalasi
 
-### 1. Clone repo
-
 ```bash
-git clone https://github.com/YOUR_USERNAME/ttdpdf.git
+git clone https://github.com/iksanarisandi/ttdpdf.git
 cd ttdpdf
-```
-
-### 2. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 3. Jalankan aplikasi
+### Jalankan
 
-**Option A — Klik dua kali:**
-```
-TTD Stempel GUI.bat
-```
-
-**Option B — Dari terminal:**
 ```bash
+# Dengan jendela CMD
 python scripts/ttd_stempel_gui.py
-```
 
-**Option C — Tanpa jendela CMD (Windows):**
-```bash
+# Tanpa jendela CMD (Windows)
 pythonw scripts/ttd_stempel_gui.py
+
+# Atau klik dua kali
+TTD Stempel GUI.bat
 ```
 
 ---
 
-## 📖 Panduan Penggunaan
+## 📖 Cara Penggunaan
 
-### Langkah 1 — Pilih File PDF
-Klik tombol **"📂 Pilih PDF"** dan pilih satu atau beberapa file PDF.
+1. **Pilih PDF** — klik "📂 Pilih PDF", bisa pilih lebih dari satu file  
+   *(slider otomatis menyesuaikan ukuran halaman & posisi TTD dihitung ulang)*
 
-> Setelah PDF dipilih, aplikasi otomatis:
-> - Membaca ukuran halaman PDF
-> - Menyesuaikan batas slider sesuai dimensi halaman
-> - Menghitung posisi TTD yang aman (pojok kanan bawah)
-> - Menampilkan preview halaman pertama
+2. **Pilih Gambar TTD** — klik "🖼 Pilih Gambar", disarankan PNG transparan
 
-### Langkah 2 — Pilih Gambar TTD/Stempel
-Klik **"🖼 Pilih Gambar"** dan pilih file gambar TTD/Stempel (PNG/JPG).
+3. **Atur posisi** via slider atau ketik langsung di spinbox:
 
-> Disarankan menggunakan file **PNG dengan latar transparan** agar TTD menyatu dengan dokumen.
+   | Kontrol | Fungsi |
+   |---------|--------|
+   | Posisi X | Kiri / kanan |
+   | Posisi Y | Atas / bawah |
+   | Ukuran % | Skala gambar |
+   | Rotasi | 0° / 90° / 180° / 270° |
+   | 📌 Posisi Aman | Reset ke pojok kanan bawah |
 
-### Langkah 3 — Atur Posisi
-
-| Kontrol | Fungsi |
-|---------|--------|
-| **Slider Posisi X** | Geser TTD ke kiri/kanan |
-| **Slider Posisi Y** | Geser TTD ke atas/bawah |
-| **Slider Ukuran** | Perbesar/perkecil TTD (%) |
-| **Rotasi 0°/90°/180°/270°** | Putar TTD |
-| **📌 Posisi Aman** | Reset ke pojok kanan bawah halaman |
-
-> **Koordinat PDF:**  
-> `X=0, Y=0` adalah sudut **kiri atas** halaman.  
-> Nilai X bertambah ke kanan, nilai Y bertambah ke bawah.
-
-### Langkah 4 — Proses
-Klik **"✅ PROSES SEMUA FILE"**.
-
-File output disimpan di folder yang sama dengan file asli, dengan nama:
-```
-NamaFile_signed.pdf
-```
-
-> File `_signed` lama akan **otomatis diganti** (overwrite) setiap kali proses.
+4. **Proses** — klik "✅ PROSES SEMUA FILE"  
+   Output: `NamaFile_signed.pdf` di folder yang sama *(overwrite otomatis)*
 
 ---
 
 ## ⚙️ Default Setting
-
-Nilai default saat aplikasi dibuka:
 
 | Setting | Default |
 |---------|---------|
@@ -132,40 +85,38 @@ Nilai default saat aplikasi dibuka:
 ```
 ttdpdf/
 ├── scripts/
-│   └── ttd_stempel_gui.py   # Aplikasi utama (PyQt6)
+│   └── ttd_stempel_gui.py   # Aplikasi utama
 ├── TTD Stempel GUI.bat      # Launcher Windows
-├── requirements.txt         # Dependencies Python
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
+> File gambar TTD dan dokumen PDF **tidak disertakan** dalam repo (dilindungi `.gitignore`).
+
 ---
 
-## 🔧 Penjelasan Teknis
+## 🔧 Catatan Teknis
 
-### Masalah PDF Landscape dengan Rotasi Tersimpan
+### PDF Landscape dengan Rotasi Tersimpan
 
-Banyak PDF landscape yang sebenarnya **disimpan sebagai portrait** di dalam file, namun ditampilkan landscape dengan atribut `page.rotation = 90`. Ini menyebabkan koordinat sistem berbeda antara tampilan dan penyimpanan.
+Beberapa PDF landscape disimpan secara internal sebagai portrait dengan atribut `page.rotation=90`. Ini menyebabkan koordinat sistem berbeda antara tampilan dan data internal PDF.
 
-Aplikasi ini mengatasi hal ini dengan:
-- Menggunakan `page.rect` (yang sudah memperhitungkan rotasi) sebagai acuan koordinat
-- Menggunakan PyMuPDF langsung untuk preview (insert ke memori → render → discard), sehingga koordinat **selalu konsisten** antara preview dan hasil export
+Aplikasi ini mengatasinya dengan menggunakan PyMuPDF secara langsung untuk preview:
+- Insert TTD ke memori → render → tampilkan → close **tanpa save**
+- Sehingga koordinat preview dan hasil export selalu identik
 
-### Stack Teknologi
+### Stack
 
 | Komponen | Library |
 |----------|---------|
 | GUI | PyQt6 |
-| PDF processing | PyMuPDF (fitz) |
-| Image processing | Pillow |
-| Background task | QThread |
+| PDF | PyMuPDF (fitz) |
+| Threading | QThread |
+| Image | Pillow |
 
 ---
 
 ## 📄 Lisensi
 
-MIT License — bebas digunakan dan dimodifikasi.
-
----
-
-*Dibuat untuk keperluan internal Rumah Tahanan Negara Kelas IIB Malino.*
+MIT License
